@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233d">
+  <meta name="description" content="Search and access balancing machine manuals, certificates, and maintenance documents.">
+  <title>ABRO | Document Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17283e;
+      --muted: #64748b;
+      --blue: #1769aa;
+      --blue-dark: #10568f;
+      --line: #e4ebf2;
+      --surface: #fff;
+      --soft: #f3f7fb;
+      --shadow: 0 18px 48px rgba(13, 35, 61, .13);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: #eaf0f6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 390px;
+      padding: 28px 24px 115px;
+      overflow: hidden;
+      color: #fff;
+      background: #10233d;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background: url("https://raw.githubusercontent.com/Abdul-HSE01/Balance-Machine-ABRO-/main/WhatsApp%20Image%202026-10-08%20at%205.04.15%20PM.jpeg") center 48% / cover no-repeat;
+      opacity: .44;
+      transform: scale(1.02);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(110deg, rgba(9, 25, 46, .96) 5%, rgba(12, 39, 68, .84) 56%, rgba(13, 45, 76, .56));
+    }
+    .topbar, .hero-content, main, footer { width: min(1120px, 100%); margin-inline: auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    .brand-name { font-size: 14px; font-weight: 750; letter-spacing: .11em; }
+    .top-label { color: rgba(255,255,255,.76); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    .hero-content { padding-top: 58px; }
+    .eyebrow { margin: 0 0 12px; color: #9ed5ff; font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.06; letter-spacing: -.045em; }
+    .intro { max-width: 570px; margin: 17px 0 0; color: rgba(255,255,255,.79); font-size: 16px; line-height: 1.7; }
+
+    main { position: relative; margin-top: -77px; padding: 0 24px 44px; }
+    .library { overflow: hidden; border: 1px solid rgba(226,235,244,.9); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .library-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 25px 28px 19px; }
+    .section-title { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+    .section-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .count { color: #53677d; font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .search-wrap { padding: 0 28px 22px; }
+    .search-box { position: relative; }
+    .search-icon { position: absolute; top: 50%; left: 16px; width: 19px; height: 19px; color: #7a8da2; transform: translateY(-50%); pointer-events: none; }
+    #search {
+      width: 100%;
+      height: 54px;
+      padding: 0 48px 0 48px;
+      border: 1px solid #dce5ee;
+      border-radius: 11px;
+      outline: none;
+      background: #fbfdff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      transition: border-color .18s, box-shadow .18s, background .18s;
+    }
+    #search::placeholder { color: #8797a8; }
+    #search:focus { border-color: #5da4df; background: #fff; box-shadow: 0 0 0 4px rgba(23,105,170,.11); }
+    .clear-search { position: absolute; top: 50%; right: 12px; display: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #60748a; font-size: 21px; line-height: 1; cursor: pointer; transform: translateY(-50%); }
+    .clear-search:hover { background: #edf3f8; }
+    .clear-search.visible { display: block; }
+    .doc-list { border-top: 1px solid var(--line); }
+    .doc-card { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); transition: background .16s; }
+    .doc-card:last-child { border-bottom: 0; }
+    .doc-card:hover { background: #f9fbfd; }
+    .pdf-icon { display: grid; flex: 0 0 44px; width: 44px; height: 48px; place-items: center; border: 1px solid #f3d9d7; border-radius: 10px; background: #fff6f5; color: #c64b43; }
+    .pdf-icon svg { width: 21px; height: 21px; }
+    .doc-info { flex: 1; min-width: 0; }
+    .doc-name { margin: 0; overflow-wrap: anywhere; font-size: 14px; font-weight: 690; line-height: 1.45; }
+    .doc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .tag { padding: 3px 8px; border-radius: 999px; background: #edf4fa; color: #42617e; font-size: 11px; font-weight: 650; }
+    .actions { display: flex; align-items: center; gap: 9px; }
+    .action { display: inline-flex; min-height: 37px; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 1px solid #d9e3ed; border-radius: 8px; color: #435a71; background: #fff; text-decoration: none; font-size: 12px; font-weight: 700; transition: .16s ease; }
+    .action:hover { border-color: #b7cde0; background: #f5f9fc; }
+    .action.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .action.primary:hover { border-color: var(--blue-dark); background: var(--blue-dark); }
+    .action svg { width: 15px; height: 15px; }
+    .empty { display: none; padding: 48px 24px; text-align: center; }
+    .empty.visible { display: block; }
+    .empty strong { display: block; margin-bottom: 7px; font-size: 15px; }
+    .empty span { color: var(--muted); font-size: 13px; }
+    footer { padding: 0 24px 28px; color: #738399; font-size: 12px; text-align: center; }
+
+    @media (max-width: 620px) {
+      .hero { min-height: 365px; padding: 20px 18px 100px; }
+      .top-label { display: none; }
+      .hero-content { padding-top: 52px; }
+      .intro { font-size: 14px; }
+      main { padding-inline: 14px; }
+      .library { border-radius: 14px; }
+      .library-head { padding: 21px 18px 17px; }
+      .search-wrap { padding: 0 18px 18px; }
+      .doc-card { align-items: flex-start; gap: 12px; padding: 16px 18px; }
+      .pdf-icon { flex-basis: 39px; width: 39px; height: 43px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .action { min-width: 70px; min-height: 33px; padding-inline: 9px; }
+      .action span { display: none; }
+      .action svg { width: 17px; height: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="ABRO document library home">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-name">ABRO</span>
+      </a>
+      <span class="top-label">Equipment documentation</span>
+    </nav>
+    <div class="hero-content" id="top">
+      <p class="eyebrow">Document library</p>
+      <h1>Balancing machine resources</h1>
+      <p class="intro">Find the manuals, procedures, certificates, and maintenance records you need—all in one place.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <div>
+          <h2 class="section-title" id="library-title">Available documents</h2>
+          <p class="section-subtitle">Search by document name or category</p>
+        </div>
+        <span class="count" id="result-count" aria-live="polite">5 documents</span>
+      </div>
+      <div class="search-wrap">
+        <label class="search-box" for="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search manuals, certificates, maintenance…" autocomplete="off" aria-label="Search PDF documents">
+          <button class="clear-search" id="clear-search" type="button" aria-label="Clear search">×</button>
+        </label>
+      </div>
+      <div class="doc-list" id="doc-list">
+        <article class="doc-card" data-search="abro balancing machine manual user guide operating equipment manual">
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.75v4h4M8.5 15h7M8.5 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4H8.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <div class="doc-info"><h3 class="doc-name">Abro Balancing machine manual</h3><div class="doc-meta"><span class="tag">User manual</span><span>PDF document</span></div></div>
+          <div class="actions">
+            <a class="action" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/blob/main/Abro%20Balancing%20machine%20manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Abro Balancing machine manual"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Preview</span></a>
+            <a class="action primary" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/raw/refs/heads/main/Abro%20Balancing%20machine%20manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Abro Balancing machine manual PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open PDF</span></a>
+          </div>
+        </article>
+        <article class="doc-card" data-search="calibration certificate calibration quality certification">
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.75v4h4M8.5 15h7M8.5 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4H8.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <div class="doc-info"><h3 class="doc-name">Calibration Certificate</h3><div class="doc-meta"><span class="tag">Certificate</span><span>PDF document</span></div></div>
+          <div class="actions">
+            <a class="action" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/blob/main/Calibration%20Certificate.PDF" target="_blank" rel="noopener noreferrer" aria-label="Preview Calibration Certificate"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Preview</span></a>
+            <a class="action primary" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/raw/refs/heads/main/Calibration%20Certificate.PDF" target="_blank" rel="noopener noreferrer" aria-label="Open Calibration Certificate PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open PDF</span></a>
+          </div>
+        </article>
+        <article class="doc-card" data-search="mop balancing machine operations procedure operating instructions method of procedure">
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.75v4h4M8.5 15h7M8.5 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4H8.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <div class="doc-info"><h3 class="doc-name">MOP for Balancing Machine Operations</h3><div class="doc-meta"><span class="tag">Procedure</span><span>PDF document</span></div></div>
+          <div class="actions">
+            <a class="action" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/blob/main/MOP%20for%20Balancing%20Machine%20Operations.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview MOP for Balancing Machine Operations"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Preview</span></a>
+            <a class="action primary" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/raw/refs/heads/main/MOP%20for%20Balancing%20Machine%20Operations.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open MOP for Balancing Machine Operations PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open PDF</span></a>
+          </div>
+        </article>
+        <article class="doc-card" data-search="preventive maintenance inspection report maintenance inspection service checklist">
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.75v4h4M8.5 15h7M8.5 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4H8.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <div class="doc-info"><h3 class="doc-name">Preventive Maintenance Inspection Report</h3><div class="doc-meta"><span class="tag">Maintenance</span><span>PDF document</span></div></div>
+          <div class="actions">
+            <a class="action" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/blob/main/Preventive%20Maintenance%20Inspection%20Report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview Preventive Maintenance Inspection Report"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Preview</span></a>
+            <a class="action primary" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/raw/refs/heads/main/Preventive%20Maintenance%20Inspection%20Report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Preventive Maintenance Inspection Report PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open PDF</span></a>
+          </div>
+        </article>
+        <article class="doc-card" data-search="ra risk assessment balancing work safety hazard analysis">
+          <span class="pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.75v4h4M8.5 15h7M8.5 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 11.5h2.2a1.2 1.2 0 0 1 0 2.4H8.5z" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <div class="doc-info"><h3 class="doc-name">RA -Balancing Work</h3><div class="doc-meta"><span class="tag">Risk assessment</span><span>PDF document</span></div></div>
+          <div class="actions">
+            <a class="action" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/blob/main/RA%20-Balancing%20Work.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview RA -Balancing Work"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg><span>Preview</span></a>
+            <a class="action primary" href="https://github.com/Abdul-HSE01/Balance-Machine-ABRO-/raw/refs/heads/main/RA%20-Balancing%20Work.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open RA -Balancing Work PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open PDF</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="empty-state" role="status"><strong>No matching documents</strong><span>Try a different title or category.</span></div>
+    </section>
+  </main>
+  <footer>ABRO · Balancing machine document library</footer>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const clearButton = document.getElementById('clear-search');
+    const cards = [...document.querySelectorAll('.doc-card')];
+    const count = document.getElementById('result-count');
+    const emptyState = document.getElementById('empty-state');
+
+    function filterDocuments() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const searchableText = `${card.dataset.search} ${card.querySelector('.doc-name').textContent}`.toLocaleLowerCase();
+        const matches = searchableText.includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      count.textContent = `${visible} ${visible === 1 ? 'document' : 'documents'}`;
+      emptyState.classList.toggle('visible', visible === 0);
+      clearButton.classList.toggle('visible', query.length > 0);
+    }
+
+    searchInput.addEventListener('input', filterDocuments);
+    clearButton.addEventListener('click', () => {
+      searchInput.value = '';
+      filterDocuments();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
